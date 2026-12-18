@@ -4,7 +4,7 @@
 
 R4 本体是 Android 播放器，没有官方远程 API；本项目用「**R4 端桥接 App + HA 自定义组件 + 单页网页面板**」三件套实现，不依赖 ADB / 无线调试，全部走局域网 HTTP。
 
-> 配套的 R4 桥接 App 单独开源：[Kevinho-cpu/android-media-control-bridge](https://github.com/Kevinho-cpu/android-media-control-bridge)（GPL-3.0）
+> 配套的 R4 桥接 App 单独开源：[KikiandK/android-media-control-bridge](https://github.com/KikiandK/android-media-control-bridge)（GPL-3.0）
 
 ---
 
@@ -139,7 +139,7 @@ hiby-r4-ha-panel/
 
 - **Home Assistant**：能运行自定义组件与 YAML dashboard（2024+ 均可），HA 与 R4 在同一局域网，HA 能访问 `music.apple.com`。
 - **HiBy R4**：Android 12 播放器，已安装并登录 Apple Music（或任何会创建 MediaSession 的播放器）。
-- **R4 端桥接 App**：按 [android-media-control-bridge](https://github.com/Kevinho-cpu/android-media-control-bridge) 编译安装。面板与组件依赖 `/open`、`/search`、`/psearch`、`/volume?index=`、`/battery` 等端点，上游 `main`（当前 v1.2.6）已全部包含。
+- **R4 端桥接 App**：按 [android-media-control-bridge](https://github.com/KikiandK/android-media-control-bridge) 编译安装。面板与组件依赖 `/open`、`/search`、`/psearch`、`/volume?index=`、`/battery` 等端点，上游 `main`（当前 v1.2.6）已全部包含。
 
 ### 第一步：在 R4 上配好桥接 App
 
@@ -323,7 +323,7 @@ curl -s -X POST "http://HA_IP:8123/api/hiby_am/play?mode=psearch&title=%E6%99%9A
 
 ## 第三方与许可
 
-- 配套 R4 桥接 App：[android-media-control-bridge](https://github.com/Kevinho-cpu/android-media-control-bridge)，GPL-3.0。
+- 配套 R4 桥接 App：[android-media-control-bridge](https://github.com/KikiandK/android-media-control-bridge)，GPL-3.0。
 - 歌词数据：[LRCLIB](https://lrclib.net/)。
 - Apple Music 目录接口与 developer token 属于 Apple 的非公开用法，仅用于个人自用的局域网控制面板，与 Apple 官方无关。
 - 本仓库代码：MIT License（见 [LICENSE](LICENSE)）。
