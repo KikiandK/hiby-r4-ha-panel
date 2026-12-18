@@ -1,0 +1,15 @@
+// HiBy R4 面板（独立看板，挂到左侧导航栏）
+// 使用前把本文件重命名/拷贝为 ui-hiby.yaml 放到 HA 的 config 目录，
+// 并在 configuration.yaml 的 lovelace.dashboards 下注册（见 config-examples/configuration.yaml）。
+
+views:
+  - title: Hiby
+    path: hiby
+    icon: mdi:music-circle-outline
+    # 可选：theme: <你的主题名>
+    type: panel
+    cards:
+      # 版本参数建议带上：HA 的 /local 静态资源默认强缓存 31 天
+      - type: iframe
+        url: /local/hiby/index.html?v=20261218
+        aspect_ratio: 78%

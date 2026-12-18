@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="640" viewBox="0 0 980 640" font-family="PingFang SC, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8ea0c4"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6ea8ff"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7cf0d0"/>
+    </marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ffcf70"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#101a33"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="978" height="638" rx="22" fill="url(#bg)" stroke="#22304f"/>
+  <text x="36" y="46" font-size="22" font-weight="700" fill="#eef3ff">HiBy R4 × Home Assistant 控制面板 · 架构总览</text>
+  <text x="36" y="72" font-size="12.5" fill="#8ea0c4">R4 端跑桥接 App 暴露 MediaSession；HA 面板负责展示与交互；Apple Music 搜索走 HA 服务端代理</text>
+
+  <!-- Browser -->
+  <rect x="36" y="104" width="250" height="164" rx="16" fill="#121c36" stroke="#2c3d68"/>
+  <text x="56" y="132" font-size="14" font-weight="700" fill="#7cf0d0">浏览器（局域网设备）</text>
+  <text x="56" y="158" font-size="12.5" fill="#cfe0ff">HA 侧栏「Hiby」→ iframe 面板</text>
+  <text x="56" y="180" font-size="12" fill="#8ea0c4" font-family="ui-monospace, Menlo, monospace">/local/hiby/index.html</text>
+  <text x="56" y="202" font-size="12" fill="#8ea0c4" font-family="ui-monospace, Menlo, monospace">config.js（bridge + secret）</text>
+  <text x="56" y="224" font-size="12" fill="#8ea0c4">localStorage：歌词缓存 300 首 LRU</text>
+  <text x="56" y="250" font-size="11.5" fill="#6ea8ff">轮询 1.5s · 进度 / 音量 / 封面 / 歌词</text>
+
+  <!-- Home Assistant -->
+  <rect x="330" y="104" width="300" height="290" rx="16" fill="#121c36" stroke="#2c3d68"/>
+  <text x="350" y="132" font-size="14" font-weight="700" fill="#6ea8ff">Home Assistant Core</text>
+
+  <text x="350" y="160" font-size="12.5" font-weight="600" fill="#eef3ff">Lovelace YAML 看板</text>
+  <text x="350" y="180" font-size="11.5" fill="#8ea0c4">ui-hiby.yaml（panel 模式 iframe）</text>
+
+  <text x="350" y="212" font-size="12.5" font-weight="600" fill="#eef3ff">静态目录 /local/hiby/*</text>
+  <text x="350" y="232" font-size="11.5" fill="#8ea0c4">index.html · version.txt · config.js</text>
+
+  <text x="350" y="264" font-size="12.5" font-weight="600" fill="#eef3ff">自定义组件 hiby_am</text>
+  <text x="350" y="284" font-size="11.5" fill="#8ea0c4" font-family="ui-monospace, Menlo, monospace">/api/hiby_am/search | /play | /health</text>
+  <text x="350" y="304" font-size="11.5" fill="#8ea0c4">运行时抓 WebPlayKid token 并缓存</text>
+
+  <text x="350" y="336" font-size="12.5" font-weight="600" fill="#eef3ff">可选脚本与实体</text>
+  <text x="350" y="356" font-size="11.5" fill="#8ea0c4">scripts/hiby_http_ctl.py</text>
+  <text x="350" y="376" font-size="11.5" fill="#8ea0c4">command_line / shell_command 实体</text>
+
+  <!-- R4 -->
+  <rect x="684" y="104" width="260" height="290" rx="16" fill="#121c36" stroke="#2c3d68"/>
+  <text x="704" y="132" font-size="14" font-weight="700" fill="#ffcf70">HiBy R4（Android 12）</text>
+  <text x="704" y="160" font-size="12.5" font-weight="600" fill="#eef3ff">Media Control Bridge App</text>
+  <text x="704" y="180" font-size="11.5" fill="#8ea0c4" font-family="ui-monospace, Menlo, monospace">HTTP :8765（X-Secret）</text>
+  <text x="704" y="204" font-size="10.5" fill="#8ea0c4" font-family="ui-monospace, Menlo, monospace">GET  /nowplaying /art /battery</text>
+  <text x="704" y="221" font-size="10.5" fill="#8ea0c4" font-family="ui-monospace, Menlo, monospace">POST /play /pause /toggle</text>
+  <text x="704" y="238" font-size="10.5" fill="#8ea0c4" font-family="ui-monospace, Menlo, monospace">     /next /prev /seek</text>
+  <text x="704" y="255" font-size="10.5" fill="#8ea0c4" font-family="ui-monospace, Menlo, monospace">     /volume /volup /voldown</text>
+  <text x="704" y="272" font-size="10.5" fill="#8ea0c4" font-family="ui-monospace, Menlo, monospace">POST /open /search /psearch</text>
+  <line x1="704" y1="286" x2="924" y2="286" stroke="#22304f"/>
+  <text x="704" y="310" font-size="12.5" font-weight="600" fill="#eef3ff">Android MediaSession</text>
+  <text x="704" y="332" font-size="11.5" fill="#8ea0c4">Apple Music（主）· HiBy Music 等</text>
+  <text x="704" y="356" font-size="11.5" fill="#8ea0c4">系统音量 streamVolume（0..100）</text>
+
+  <!-- External -->
+  <rect x="36" y="460" width="250" height="100" rx="14" fill="#121c36" stroke="#2c3d68"/>
+  <text x="56" y="486" font-size="12.5" font-weight="700" fill="#7cf0d0">lrclib.net（歌词）</text>
+  <text x="56" y="508" font-size="11.5" fill="#8ea0c4">GET /api/get、/api/search</text>
+  <text x="56" y="528" font-size="11.5" fill="#8ea0c4">浏览器直连 HTTPS，结果按曲目缓存</text>
+
+  <rect x="330" y="460" width="300" height="100" rx="14" fill="#121c36" stroke="#2c3d68"/>
+  <text x="350" y="486" font-size="12.5" font-weight="700" fill="#ffcf70">Apple Music（外网）</text>
+  <text x="350" y="508" font-size="11.5" fill="#8ea0c4" font-family="ui-monospace, Menlo, monospace">music.apple.com/cn/browse → token</text>
+  <text x="350" y="528" font-size="11.5" fill="#8ea0c4" font-family="ui-monospace, Menlo, monospace">amp-api.music.apple.com/v1/catalog/cn</text>
+
+  <!-- Arrows -->
+  <!-- browser -> HA -->
+  <line x1="286" y1="160" x2="328" y2="160" stroke="#7cf0d0" stroke-width="1.8" marker-end="url(#ag)"/>
+  <text x="308" y="150" font-size="10.5" fill="#7cf0d0" text-anchor="middle">同源</text>
+  <text x="308" y="176" font-size="10.5" fill="#7cf0d0" text-anchor="middle">HTTP</text>
+
+  <!-- HA -> R4 -->
+  <line x1="630" y1="160" x2="682" y2="160" stroke="#6ea8ff" stroke-width="1.8" marker-end="url(#ab)"/>
+  <text x="656" y="146" font-size="10" fill="#6ea8ff" text-anchor="middle">:8765</text>
+  <text x="656" y="176" font-size="10" fill="#6ea8ff" text-anchor="middle">X-Secret</text>
+
+  <!-- HA -> apple -->
+  <line x1="480" y1="394" x2="480" y2="458" stroke="#ffcf70" stroke-width="1.8" marker-end="url(#ao)"/>
+  <text x="492" y="430" font-size="10.5" fill="#ffcf70">搜索 / token HTTPS</text>
+
+  <!-- browser -> lrclib -->
+  <line x1="161" y1="268" x2="161" y2="458" stroke="#7cf0d0" stroke-width="1.8" marker-end="url(#ag)"/>
+  <text x="173" y="340" font-size="10.5" fill="#7cf0d0">歌词 HTTPS</text>
+  <text x="173" y="356" font-size="10.5" fill="#7cf0d0">（浏览器直连）</text>
+
+  <!-- browser -> R4 direct (route around bottom) -->
+  <path d="M36 236 H 16 V 606 H 814 V 398" fill="none" stroke="#7cf0d0" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ag)"/>
+  <rect x="282" y="592" width="570" height="26" rx="9" fill="#0b1020" stroke="#22304f"/>
+  <text x="567" y="609" font-size="11" fill="#7cf0d0" text-anchor="middle">直连 :8765（config.js）：状态轮询 / 播放控制 / 封面 / 电量</text>
+</svg>

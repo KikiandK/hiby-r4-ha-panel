@@ -1,0 +1,12 @@
+# 本地面板配置（含桥接地址与密钥），绝不入库
+www/hiby/config.js
+config.js
+
+# 草稿 / 截图与演示工具
+草稿/
+
+# 系统与缓存
+.DS_Store
+__pycache__/
+*.pyc
+*.log

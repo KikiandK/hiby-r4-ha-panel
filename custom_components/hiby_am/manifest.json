@@ -1,0 +1,12 @@
+{
+  "domain": "hiby_am",
+  "name": "HiBy Apple Music 搜索代理",
+  "version": "1.0.0",
+  "documentation": "https://github.com/Kevinho-cpu/hiby-r4-ha-panel",
+  "issue_tracker": "https://github.com/Kevinho-cpu/hiby-r4-ha-panel/issues",
+  "dependencies": ["http"],
+  "after_dependencies": ["frontend"],
+  "codeowners": [],
+  "requirements": [],
+  "iot_class": "cloud_polling"
+}
