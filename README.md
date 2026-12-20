@@ -105,6 +105,86 @@ HiBy R4 · Media Control Bridge App
 
 ---
 
+## 扩展思路：让 R4 跟着生活节奏走
+
+面板解决的是「想控制它时，它就在手边」；更大的价值在于——**R4 从此是 HA 里一个可读、可写、可编排的播放器**。状态有实体（`sensor.hiby_zhuang_tai`、音量传感器），动作有命令（`shell_command.hiby_*`、`/api/hiby_am/play`），剩下的交给规则：该响的时候响起，该停的时候停下，不用再掏手机找面板。
+
+### 可玩方向
+
+| 场景 | 触发信号 | 动作 | 说明 |
+|---|---|---|---|
+| 回到电脑前，接着听 | 电脑解锁 / 恢复活跃 | `shell_command.hiby_play` | 只恢复「离开前确实在播」的情况，见下方骨架 |
+| 离开电脑，音乐让路 | 锁屏 / 休眠 / 闲置 20 秒 | `shell_command.hiby_pause` | 暂停前记下恢复标记，避免误恢复 |
+| 到家即开场 | 手机连上家里 Wi-Fi / 到家围栏 | 点播固定歌单或 `mode=artist` 连播，音量 20–30 | 与玄关灯、空调场景同批触发 |
+| 出门自动收尾 | 全家离家 / 家中无人 | `shell_command.hiby_pause` | 保留进度，回来从原处续上 |
+| 观影、开会先让路 | 投影开机、日历会议进行中 | 暂停；结束后按快照恢复 | HA 日历可直接作为条件 |
+| 动口不动手 | 语音助手 / 手机快捷指令 → webhook | 调 `/api/hiby_am/play` 点歌、播歌手 | 小爱、Siri 快捷指令、HA 语音助手均可 |
+| 作息节律 | 起床闹钟 / 就寝时间 | 早晨低声起播指定歌单；深夜仍在放则提醒或暂停 | 音量别压太低，见下方注意 |
+
+### 写自动化前先定三条原则
+
+1. **状态与意图分开**：桥接只回答「现在是否在播」，而规则真正关心的是「用户想不想听」。用 `input_boolean` 记录意图或待恢复标记，场景只读写标记，再落地成 `play/pause`，就不会出现「刚手动暂停，一解锁又被唤起」的拉扯。
+2. **恢复之前先快照**：只有暂停前确实在 `playing`，才写入恢复标记；结束时按标记有条件恢复，不要无条件 `play`。另外 Apple Music 从停止到出声约需 3–6 秒，自动化里别急着判失败（面板的启动补偿逻辑同理）。
+3. **给音量设下限**：R4 走 3.5mm 接有源音箱时，系统音量过低（实测约 13/100 以下）音箱可能无声或进入待机保护；自动化设音量建议不低于 15–20，夜里想更轻，优先调音箱自身旋钮。
+
+### 触发信号从哪来
+
+HA Companion App（手机 / Mac 的活跃、Wi-Fi、位置传感器）、路由器或蓝牙在场检测、门磁 / 人体存在 / 灯光场景、HA 日历、闹钟与时间、语音助手 webhook——都是现成的触发源。下面 YAML 里的 `entity_id` 均为占位，换成你 HA 里实际的实体即可。
+
+### 示例：电脑锁屏暂停，解锁续播
+
+```yaml
+input_boolean:
+  hiby_resume_on_unlock:
+    name: 解锁后恢复 R4 播放
+
+automation:
+  - alias: 电脑锁屏 → 暂停 R4
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.mac_active      # 换成你电脑的活跃传感器
+        to: "off"
+        for: "00:00:20"                          # 短暂息屏不打断
+    conditions:
+      - condition: state
+        entity_id: sensor.hiby_zhuang_tai        # 需启用配置示例里的可选状态传感器
+        state: playing
+    actions:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.hiby_resume_on_unlock
+      - action: shell_command.hiby_pause
+
+  - alias: 电脑解锁 → 恢复 R4
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.mac_active
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.hiby_resume_on_unlock
+        state: "on"
+    actions:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.hiby_resume_on_unlock
+      - action: shell_command.hiby_play
+```
+
+「解锁 → 直接点播某位歌手 / 某首歌」同理，把恢复动作换成对点歌代理的调用：
+
+```yaml
+rest_command:
+  hiby_play_artist:
+    # artist 取值需 URL 编码；示例为「示例歌手」
+    url: "http://192.168.1.10:8123/api/hiby_am/play?mode=artist&artist=%E7%A4%BA%E4%BE%8B%E6%AD%8C%E6%89%8B"
+    method: POST
+```
+
+> 提醒：`/api/hiby_am/play` 代理与 `/local/*` 同级别、本身无鉴权，webhook 与 `rest_command` 也只适合在可信内网使用；需要外网触发请走带鉴权的反向代理或官方远程访问。`sensor.hiby_zhuang_tai` 来自可选的配置示例，未启用时删掉对应 `conditions` 即可，代价是失去「原本是否在播」的判断。
+
+---
+
 ## 目录结构
 
 ```
